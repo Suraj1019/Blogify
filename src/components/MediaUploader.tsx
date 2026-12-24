@@ -1,10 +1,10 @@
-import { useState, type DragEvent } from 'react';
-import { toast } from 'react-toastify';
-import { uploadFile } from '../api/posts';
-import { getErrorMessage } from '../utils/format';
-import { CrossIcon, UploadIcon } from './icons';
-import Loader from './Loader';
-import MediaView from './MediaView';
+import { useState, type DragEvent } from "react";
+import { toast } from "react-toastify";
+import { uploadFile } from "../api/posts";
+import { getErrorMessage } from "../utils/format";
+import { CrossIcon, UploadIcon } from "./icons";
+import Loader from "./Loader";
+import MediaView from "./MediaView";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -22,11 +22,11 @@ export default function MediaUploader({ media, onChange }: MediaUploaderProps) {
     const file = files?.[0];
     if (!file) return;
     if (!/^(image|video)\//.test(file.type)) {
-      toast.error('Only image or video files are allowed.');
+      toast.error("Only image or video files are allowed.");
       return;
     }
     if (file.size > MAX_BYTES) {
-      toast.error('File must be 10MB or smaller.');
+      toast.error("File must be 10MB or smaller.");
       return;
     }
     setUploading(true);
@@ -57,13 +57,16 @@ export default function MediaUploader({ media, onChange }: MediaUploaderProps) {
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         className={`flex justify-center rounded-lg border-2 border-dashed px-4 pb-6 pt-5 transition-colors ${
-          dragging ? 'border-indigo-400 bg-indigo-50' : 'border-gray-200'
+          dragging ? "border-indigo-400 bg-indigo-50" : "border-gray-200"
         }`}
       >
         <div className="text-center">
           <UploadIcon className="mx-auto h-12 w-12 text-gray-300" />
           <div className="flex flex-wrap items-center justify-center gap-1 text-sm text-gray-600">
-            <label htmlFor="file-upload" className="cursor-pointer rounded-md font-medium text-indigo-600 hover:text-indigo-700">
+            <label
+              htmlFor="file-upload"
+              className="cursor-pointer rounded-md font-medium text-indigo-600 hover:text-indigo-700"
+            >
               Upload a file
               <input
                 id="file-upload"
@@ -72,7 +75,7 @@ export default function MediaUploader({ media, onChange }: MediaUploaderProps) {
                 className="sr-only"
                 onChange={(e) => {
                   void handleFiles(e.target.files);
-                  e.target.value = '';
+                  e.target.value = "";
                 }}
               />
             </label>
@@ -88,7 +91,11 @@ export default function MediaUploader({ media, onChange }: MediaUploaderProps) {
           <div className="mt-3 flex flex-wrap gap-4">
             {media.map((file) => (
               <div key={file} className="relative">
-                <MediaView src={file} alt="Uploaded file preview" className="h-36 w-36 rounded-2xl sm:h-60 sm:w-60" />
+                <MediaView
+                  src={file}
+                  alt="Uploaded file preview"
+                  className="h-28 w-28 rounded-xl sm:h-40 sm:w-40"
+                />
                 <button
                   type="button"
                   aria-label="Remove file"

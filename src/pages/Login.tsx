@@ -49,7 +49,7 @@ export default function Login() {
         onSubmit={onSubmit}
       >
         {({ isSubmitting }) => (
-          <Form className="flex flex-col gap-6" noValidate>
+          <Form className="flex flex-col gap-4" noValidate>
             <FormField
               type="email"
               name="email"
@@ -66,7 +66,7 @@ export default function Login() {
             />
             <button
               type="submit"
-              className="btn-primary py-2.5 text-base"
+              className="btn-primary py-2.5"
               disabled={isSubmitting}
             >
               Login

@@ -1,26 +1,34 @@
-import type { SVGProps } from 'react';
+import type { SVGProps } from "react";
 
 // Inline versions of the Angular app's assets/*.svg so they can be coloured with Tailwind.
 type IconProps = SVGProps<SVGSVGElement>;
 
 const base = (strokeWidth: number) => ({
-  xmlns: 'http://www.w3.org/2000/svg',
-  fill: 'none',
-  viewBox: '0 0 24 24',
-  stroke: 'currentColor',
+  xmlns: "http://www.w3.org/2000/svg",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor",
   strokeWidth,
-  'aria-hidden': true,
+  "aria-hidden": true,
 });
 
 export const PlusIcon = (props: IconProps) => (
   <svg {...base(3)} {...props}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 4.5v15m7.5-7.5h-15"
+    />
   </svg>
 );
 
 export const CrossIcon = (props: IconProps) => (
   <svg {...base(2.5)} {...props}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M6 18 18 6M6 6l12 12"
+    />
   </svg>
 );
 
@@ -56,12 +64,23 @@ export const ProfileIcon = (props: IconProps) => (
 
 export const SearchIcon = (props: IconProps) => (
   <svg {...base(2)} {...props}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+    />
   </svg>
 );
 
 export const UploadIcon = (props: IconProps) => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" stroke="currentColor" aria-hidden {...props}>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 48 48"
+    stroke="currentColor"
+    aria-hidden
+    {...props}
+  >
     <path
       d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
       strokeWidth={2}

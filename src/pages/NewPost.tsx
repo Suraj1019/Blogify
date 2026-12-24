@@ -1,7 +1,7 @@
-import { useNavigate } from 'react-router-dom';
-import PostForm, { type PostFormValues } from '../components/PostForm';
-import { useDraftPost } from '../context/DraftPostContext';
-import { splitList } from '../utils/format';
+import { useNavigate } from "react-router-dom";
+import PostForm, { type PostFormValues } from "../components/PostForm";
+import { useDraftPost } from "../context/DraftPostContext";
+import { splitList } from "../utils/format";
 
 export default function NewPost() {
   const { draft, setDraft } = useDraftPost();
@@ -9,10 +9,10 @@ export default function NewPost() {
 
   // Coming back from the preview page restores what was typed.
   const initialValues: PostFormValues = {
-    title: draft?.title ?? '',
-    content: draft?.content ?? '',
-    categories: draft?.categories.join(', ') ?? '',
-    tags: draft?.tags.join(', ') ?? '',
+    title: draft?.title ?? "",
+    content: draft?.content ?? "",
+    categories: draft?.categories.join(", ") ?? "",
+    tags: draft?.tags.join(", ") ?? "",
     media: draft?.media ?? [],
   };
 
@@ -24,11 +24,11 @@ export default function NewPost() {
       tags: splitList(values.tags),
       media: values.media,
     });
-    navigate('/previewpost');
+    navigate("/previewpost");
   };
 
   return (
-    <div className="card">
+    <div className="card mx-auto max-w-3xl">
       <h1 className="page-title">Create New Blog Post</h1>
       <PostForm
         initialValues={initialValues}
