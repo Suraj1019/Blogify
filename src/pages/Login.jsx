@@ -1,13 +1,11 @@
 import { useFormik } from "formik";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
 import { UserContext } from "../context/UserContext";
 import { login } from "../services/auth";
-
-const inputClass =
-  "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400";
+import Loader from "../components/Loader";
 
 const initialValues = { email: "", password: "" };
 
@@ -16,10 +14,11 @@ const validationSchema = Yup.object({
     .trim()
     .email("Enter a valid email")
     .required("Email is required"),
-  password: Yup.string().required("Password is required"),
+  password: Yup.string().min(6).required("Password is required"),
 });
 
 function Login() {
+  const [showLoader, setShowLoader] = useState(false);
   const { setUser } = useContext(UserContext);
   const navigate = useNavigate();
 
@@ -28,6 +27,7 @@ function Login() {
     validationSchema,
     onSubmit: async (values) => {
       try {
+        setShowLoader(true);
         const userData = await login({
           email: values.email.trim(),
           password: values.password,
@@ -38,6 +38,8 @@ function Login() {
         navigate("/");
       } catch (error) {
         toast.error(error.message);
+      } finally {
+        setShowLoader(false);
       }
     },
   });
@@ -57,7 +59,7 @@ function Login() {
               id="email"
               type="email"
               placeholder="Enter your email"
-              className={inputClass}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
               {...formik.getFieldProps("email")}
             />
             {formik.touched.email && formik.errors.email && (
@@ -77,7 +79,7 @@ function Login() {
               id="password"
               type="password"
               placeholder="Enter your password"
-              className={inputClass}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
               {...formik.getFieldProps("password")}
             />
             {formik.touched.password && formik.errors.password && (
@@ -101,6 +103,7 @@ function Login() {
           </Link>
         </p>
       </div>
+      {showLoader && <Loader />}
     </div>
   );
 }
