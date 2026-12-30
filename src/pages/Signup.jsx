@@ -1,58 +1,60 @@
-import { useFormik } from 'formik'
-import { useContext } from 'react'
-import { Link, useNavigate } from 'react-router'
-import { toast } from 'react-toastify'
-import * as Yup from 'yup'
-import { UserContext } from '../context/UserContext'
-import { signup } from '../services/auth'
-
-const inputClass =
-  'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400'
+import { useFormik } from "formik";
+import { useContext, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { toast } from "react-toastify";
+import * as Yup from "yup";
+import { UserContext } from "../context/UserContext";
+import { signup } from "../services/auth";
+import Loader from "../components/Loader";
 
 const initialValues = {
-  fullName: '',
-  email: '',
-  password: '',
-  confirmPassword: '',
-}
+  fullName: "",
+  email: "",
+  password: "",
+  confirmPassword: "",
+};
 
 const validationSchema = Yup.object({
-  fullName: Yup.string().trim().required('Full name is required'),
+  fullName: Yup.string().trim().required("Full name is required"),
   email: Yup.string()
     .trim()
-    .email('Enter a valid email')
-    .required('Email is required'),
+    .email("Enter a valid email")
+    .required("Email is required"),
   password: Yup.string()
-    .min(8, 'Password must be at least 8 characters')
-    .required('Password is required'),
+    .min(6, "Password must be at least 6 characters")
+    .required("Password is required"),
   confirmPassword: Yup.string()
-    .oneOf([Yup.ref('password')], 'Passwords do not match')
-    .required('Please confirm your password'),
-})
+    .oneOf([Yup.ref("password")], "Passwords do not match")
+    .required("Please confirm your password"),
+});
 
 function Signup() {
-  const { setUser } = useContext(UserContext)
-  const navigate = useNavigate()
+  const [showLoader, setShowLoader] = useState(false);
+  const { setUser } = useContext(UserContext);
+  const navigate = useNavigate();
 
   const formik = useFormik({
     initialValues,
     validationSchema,
     onSubmit: async (values) => {
       try {
+        setShowLoader(true);
         const userData = await signup({
           name: values.fullName.trim(),
           email: values.email.trim(),
           password: values.password,
-        })
-        localStorage.setItem('userData', JSON.stringify(userData))
-        setUser(userData)
-        toast.success('Account created successfully')
-        navigate('/')
+        });
+        localStorage.setItem("userData", JSON.stringify(userData));
+        setUser(userData);
+        toast.success("Account created successfully");
+        navigate("/");
       } catch (error) {
-        toast.error(error.message)
+        toast.error(error.message);
+      } finally {
+        setShowLoader(false);
       }
     },
-  })
+  });
 
   return (
     <div className="px-4 pt-6 pb-10">
@@ -60,11 +62,7 @@ function Signup() {
         <h1 className="mb-5 text-center text-2xl font-bold text-gray-900">
           Sign Up
         </h1>
-        <form
-          className="space-y-4"
-          onSubmit={formik.handleSubmit}
-          noValidate
-        >
+        <form className="space-y-4" onSubmit={formik.handleSubmit} noValidate>
           <div>
             <label
               htmlFor="fullName"
@@ -76,8 +74,8 @@ function Signup() {
               id="fullName"
               type="text"
               placeholder="Enter your full name"
-              className={inputClass}
-              {...formik.getFieldProps('fullName')}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
+              {...formik.getFieldProps("fullName")}
             />
             {formik.touched.fullName && formik.errors.fullName && (
               <p id="fullName-error" className="mt-1 text-xs text-red-600">
@@ -86,18 +84,15 @@ function Signup() {
             )}
           </div>
           <div>
-            <label
-              htmlFor="email"
-              className="mb-2 block text-sm text-gray-600"
-            >
+            <label htmlFor="email" className="mb-2 block text-sm text-gray-600">
               Email
             </label>
             <input
               id="email"
               type="email"
               placeholder="Enter your email"
-              className={inputClass}
-              {...formik.getFieldProps('email')}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
+              {...formik.getFieldProps("email")}
             />
             {formik.touched.email && formik.errors.email && (
               <p id="email-error" className="mt-1 text-xs text-red-600">
@@ -116,8 +111,8 @@ function Signup() {
               id="password"
               type="password"
               placeholder="Create a password"
-              className={inputClass}
-              {...formik.getFieldProps('password')}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
+              {...formik.getFieldProps("password")}
             />
             {formik.touched.password && formik.errors.password && (
               <p id="password-error" className="mt-1 text-xs text-red-600">
@@ -136,14 +131,18 @@ function Signup() {
               id="confirmPassword"
               type="password"
               placeholder="Confirm your password"
-              className={inputClass}
-              {...formik.getFieldProps('confirmPassword')}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400"
+              {...formik.getFieldProps("confirmPassword")}
             />
-            {formik.touched.confirmPassword && formik.errors.confirmPassword && (
-              <p id="confirmPassword-error" className="mt-1 text-xs text-red-600">
-                {formik.errors.confirmPassword}
-              </p>
-            )}
+            {formik.touched.confirmPassword &&
+              formik.errors.confirmPassword && (
+                <p
+                  id="confirmPassword-error"
+                  className="mt-1 text-xs text-red-600"
+                >
+                  {formik.errors.confirmPassword}
+                </p>
+              )}
           </div>
           <button
             type="submit"
@@ -154,14 +153,15 @@ function Signup() {
           </button>
         </form>
         <p className="mt-6 text-center text-sm text-gray-600">
-          Already have an account?{' '}
+          Already have an account?{" "}
           <Link to="/login" className="text-indigo-600">
             Log in
           </Link>
         </p>
       </div>
+      {showLoader && <Loader />}
     </div>
-  )
+  );
 }
 
-export default Signup
+export default Signup;
