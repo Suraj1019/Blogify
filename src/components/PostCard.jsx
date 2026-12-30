@@ -61,7 +61,12 @@ function PostCard({ post, onDelete }) {
           ))}
         </div>
       </div>
-      <div className="absolute top-2 right-2 flex rounded-full bg-white p-0.5 shadow-sm">
+      <div className="absolute top-2 right-2 flex items-center p-0.5">
+        {post?.draft && (
+          <span className="rounded-full bg-blue-100 px-3 py-1 mr-2 text-sm text-blue-700">
+            Drafted
+          </span>
+        )}
         <button
           type="button"
           aria-label="Edit post"
