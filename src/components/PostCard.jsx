@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import DeleteIcon from "../assets/DeleteIcon";
 import EditIcon from "../assets/EditIcon";
 
@@ -11,15 +12,24 @@ const formatDate = (date) =>
   });
 
 function PostCard({ post }) {
+  const navigate = useNavigate();
+
   // media can also contain videos, so pick the first image
   const image = post.media?.find((url) => IMAGE_URL.test(url));
 
-  const handleEdit = () => {};
+  const handleEdit = (event) => {
+    event.stopPropagation();
+  };
 
-  const handleDelete = () => {};
+  const handleDelete = (event) => {
+    event.stopPropagation();
+  };
 
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm sm:flex-row">
+    <article
+      onClick={() => navigate(`/post/${post._id}`)}
+      className="relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm sm:flex-row"
+    >
       <div className="relative h-48 shrink-0 bg-gray-200 sm:h-auto sm:w-72">
         {image && (
           <img
@@ -31,10 +41,12 @@ function PostCard({ post }) {
       </div>
       <div className="min-w-0 flex-1 p-5">
         <div className="flex gap-2 text-xs text-gray-500">
-          <span>{post.authorName}</span>
+          <span className="capitalize">{post.authorName}</span>
           {post.publishDate && <span>{formatDate(post.publishDate)}</span>}
         </div>
-        <h3 className="mt-1.5 text-lg font-bold text-gray-900">{post.title}</h3>
+        <h3 className="mt-1.5 text-lg font-bold text-gray-900">
+          {post.title}
+        </h3>
         <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-gray-600">
           {post.content}
         </p>

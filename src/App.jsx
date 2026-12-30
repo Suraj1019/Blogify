@@ -6,6 +6,7 @@ import { UserContext } from "./context/UserContext";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Account from "./pages/Account";
+import Post from "./pages/Post";
 import Signup from "./pages/Signup";
 import { ToastContainer } from "react-toastify";
 
@@ -24,6 +25,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/post/:id" element={<Post />} />
           </Routes>
           <ToastContainer />
         </main>

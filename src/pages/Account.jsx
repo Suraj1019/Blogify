@@ -1,35 +1,32 @@
 import { useContext, useEffect, useState } from "react";
-import { Navigate } from "react-router";
+import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import PostCard from "../components/PostCard";
 import { UserContext } from "../context/UserContext";
 import { getPostsByUserId } from "../services/posts";
+import Loader from "../components/Loader";
 
 function Account() {
   const { user, setUser } = useContext(UserContext);
   const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [showLoader, setShowLoader] = useState(false);
+  const navigate = useNavigate();
   const userId = user?.userId;
 
   useEffect(() => {
-    if (!userId) return;
-    let ignore = false;
-
     const fetchPosts = async () => {
       try {
+        setShowLoader(true);
         const data = await getPostsByUserId(userId);
-        if (!ignore) setPosts(data);
+        setPosts(data);
       } catch (error) {
-        if (!ignore) toast.error(error.message);
+        toast.error(error.message);
       } finally {
-        if (!ignore) setLoading(false);
+        setShowLoader(false);
       }
     };
 
-    fetchPosts();
-    return () => {
-      ignore = true;
-    };
+    userId && fetchPosts();
   }, [userId]);
 
   const handleAnalytics = () => {};
@@ -37,10 +34,9 @@ function Account() {
   const handleLogout = () => {
     localStorage.removeItem("userData");
     setUser(null);
+    toast.success("Logged Out!");
+    navigate("/home");
   };
-
-  // also sends the user home after logout
-  if (!user) return <Navigate to="/" replace />;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8">
@@ -48,7 +44,7 @@ function Account() {
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
           <h1 className="text-2xl font-bold text-gray-900">Logged in as:</h1>
           <span className="break-all text-gray-600">
-            {user.name} ({user.email})
+            <span className="capitalize">{user?.name}</span> ({user?.email})
           </span>
         </div>
         <div className="flex gap-3 text-sm text-white">
@@ -77,10 +73,9 @@ function Account() {
           ))}
         </div>
       ) : (
-        <p className="text-sm text-gray-600">
-          {loading ? "Loading..." : "No posts yet"}
-        </p>
+        <p className="text-sm text-gray-600 text-center mt-6">No posts yet</p>
       )}
+      {showLoader && <Loader />}
     </div>
   );
 }
