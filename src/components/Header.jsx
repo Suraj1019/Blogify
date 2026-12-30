@@ -1,13 +1,10 @@
-import { useContext } from 'react'
-import { Link } from 'react-router'
-import { UserContext } from '../context/UserContext'
-import UserIcon from '../assets/UserIcon'
-
-const pillClass =
-  'flex items-center gap-2 rounded-full border border-gray-500 px-2 py-1 text-sm text-gray-900'
+import { useContext } from "react";
+import { Link } from "react-router";
+import { UserContext } from "../context/UserContext";
+import UserIcon from "../assets/UserIcon";
 
 function Header() {
-  const { user } = useContext(UserContext)
+  const { user } = useContext(UserContext);
 
   return (
     <header className="border-b border-gray-200 bg-[#d8deec]">
@@ -16,19 +13,25 @@ function Header() {
           Blogify
         </Link>
         {user ? (
-          <Link to="/profile" className={pillClass}>
-            <UserIcon className="size-6" />
-            {user.name?.split(' ')[0]}
+          <Link
+            to="/profile"
+            className="flex items-center gap-2 rounded-full border border-gray-500 px-2 py-1 text-sm text-gray-900"
+          >
+            <UserIcon className="size-6 capitalize" />
+            {user.name?.split(" ")[0]}
           </Link>
         ) : (
-          <Link to="/login" className={pillClass}>
+          <Link
+            to="/login"
+            className="flex items-center gap-2 rounded-full border border-gray-500 px-2 py-1 text-sm text-gray-900"
+          >
             <UserIcon className="size-6" />
             Log in
           </Link>
         )}
       </div>
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;
