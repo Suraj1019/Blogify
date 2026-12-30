@@ -11,7 +11,7 @@ const formatDate = (date) =>
     year: "numeric",
   });
 
-function PostCard({ post }) {
+function PostCard({ post, onDelete }) {
   const navigate = useNavigate();
 
   // media can also contain videos, so pick the first image
@@ -24,6 +24,7 @@ function PostCard({ post }) {
 
   const handleDelete = (event) => {
     event.stopPropagation();
+    onDelete(post._id);
   };
 
   return (

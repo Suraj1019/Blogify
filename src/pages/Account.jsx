@@ -1,15 +1,18 @@
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
+import ConfirmModal from "../components/ConfirmModal";
 import PostCard from "../components/PostCard";
 import { UserContext } from "../context/UserContext";
-import { getPostsByUserId } from "../services/posts";
+import { deletePost, getPostsByUserId } from "../services/posts";
 import Loader from "../components/Loader";
 
 function Account() {
   const { user, setUser } = useContext(UserContext);
   const [posts, setPosts] = useState([]);
   const [showLoader, setShowLoader] = useState(false);
+  const [postIdToDelete, setPostIdToDelete] = useState(null);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const navigate = useNavigate();
   const userId = user?.userId;
 
@@ -31,6 +34,21 @@ function Account() {
 
   const handleAnalytics = () => {
     navigate("/account/analytics");
+  };
+
+  const handleDelete = async () => {
+    const postId = postIdToDelete;
+    setPostIdToDelete(null);
+    try {
+      setShowLoader(true);
+      const data = await deletePost(postId);
+      setPosts((prev) => prev.filter((post) => post._id !== postId));
+      toast.success(data.message);
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setShowLoader(false);
+    }
   };
 
   const handleLogout = () => {
@@ -59,7 +77,7 @@ function Account() {
           </button>
           <button
             type="button"
-            onClick={handleLogout}
+            onClick={() => setShowLogoutModal(true)}
             className="cursor-pointer rounded-lg bg-red-600 px-4 py-2"
           >
             Logout
@@ -71,11 +89,31 @@ function Account() {
       {posts.length > 0 ? (
         <div className="space-y-4">
           {posts.map((post) => (
-            <PostCard key={post._id} post={post} />
+            <PostCard
+              key={post._id}
+              post={post}
+              onDelete={setPostIdToDelete}
+            />
           ))}
         </div>
       ) : (
         <p className="text-sm text-gray-600 text-center mt-6">No posts yet</p>
+      )}
+      {postIdToDelete && (
+        <ConfirmModal
+          message="Are you sure you want to delete this post?"
+          confirmText="Delete"
+          onConfirm={handleDelete}
+          onCancel={() => setPostIdToDelete(null)}
+        />
+      )}
+      {showLogoutModal && (
+        <ConfirmModal
+          message="Are you sure you want to logout?"
+          confirmText="Logout"
+          onConfirm={handleLogout}
+          onCancel={() => setShowLogoutModal(false)}
+        />
       )}
       {showLoader && <Loader />}
     </div>
