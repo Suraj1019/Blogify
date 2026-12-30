@@ -19,6 +19,7 @@ function PostCard({ post }) {
 
   const handleEdit = (event) => {
     event.stopPropagation();
+    navigate(`/editPost/${post._id}`);
   };
 
   const handleDelete = (event) => {
@@ -44,9 +45,7 @@ function PostCard({ post }) {
           <span className="capitalize">{post.authorName}</span>
           {post.publishDate && <span>{formatDate(post.publishDate)}</span>}
         </div>
-        <h3 className="mt-1.5 text-lg font-bold text-gray-900">
-          {post.title}
-        </h3>
+        <h3 className="mt-1.5 text-lg font-bold text-gray-900">{post.title}</h3>
         <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-gray-600">
           {post.content}
         </p>

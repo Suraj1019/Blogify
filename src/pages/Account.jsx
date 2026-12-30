@@ -29,7 +29,9 @@ function Account() {
     userId && fetchPosts();
   }, [userId]);
 
-  const handleAnalytics = () => {};
+  const handleAnalytics = () => {
+    navigate("/account/analytics");
+  };
 
   const handleLogout = () => {
     localStorage.removeItem("userData");
