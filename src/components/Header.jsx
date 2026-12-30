@@ -14,7 +14,7 @@ function Header() {
         </Link>
         {user ? (
           <Link
-            to="/profile"
+            to="/account"
             className="flex items-center gap-2 rounded-full border border-gray-500 px-2 py-1 text-sm text-gray-900"
           >
             <UserIcon className="size-6 capitalize" />

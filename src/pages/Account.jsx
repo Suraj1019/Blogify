@@ -5,7 +5,7 @@ import PostCard from "../components/PostCard";
 import { UserContext } from "../context/UserContext";
 import { getPostsByUserId } from "../services/posts";
 
-function Profile() {
+function Account() {
   const { user, setUser } = useContext(UserContext);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -85,4 +85,4 @@ function Profile() {
   );
 }
 
-export default Profile;
+export default Account;

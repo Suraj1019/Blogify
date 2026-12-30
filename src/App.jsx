@@ -5,7 +5,7 @@ import Header from "./components/Header";
 import { UserContext } from "./context/UserContext";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
-import Profile from "./pages/Profile";
+import Account from "./pages/Account";
 import Signup from "./pages/Signup";
 import { ToastContainer } from "react-toastify";
 
@@ -23,7 +23,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/account" element={<Account />} />
           </Routes>
           <ToastContainer />
         </main>
