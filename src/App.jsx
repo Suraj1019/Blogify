@@ -9,6 +9,7 @@ import Account from "./pages/Account";
 import Post from "./pages/Post";
 import Signup from "./pages/Signup";
 import { ToastContainer } from "react-toastify";
+import CreatePost from "./pages/CreatePost";
 import EditPost from "./pages/EditPost";
 import Analytics from "./pages/Analytics";
 
@@ -28,6 +29,7 @@ function App() {
             <Route path="/signup" element={<Signup />} />
             <Route path="/account" element={<Account />} />
             <Route path="/post/:id" element={<Post />} />
+            <Route path="/createPost" element={<CreatePost />} />
             <Route path="/editPost/:id" element={<EditPost />} />
             <Route path="/account/analytics" element={<Analytics />} />
           </Routes>

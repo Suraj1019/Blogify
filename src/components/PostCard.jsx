@@ -2,6 +2,7 @@ import { useNavigate } from "react-router";
 import DeleteIcon from "../assets/DeleteIcon";
 import EditIcon from "../assets/EditIcon";
 
+import thumbnailPlaceHolder from "../assets/placeholder.jpg";
 const IMAGE_URL = /\.(jpe?g|png|gif|webp|avif|svg)$/i;
 
 const formatDate = (date) =>
@@ -33,13 +34,11 @@ function PostCard({ post, onDelete }) {
       className="relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm sm:flex-row"
     >
       <div className="relative h-48 shrink-0 bg-gray-200 sm:h-auto sm:w-72">
-        {image && (
-          <img
-            src={image}
-            alt={post.title}
-            className="absolute inset-0 size-full object-cover"
-          />
-        )}
+        <img
+          src={image || thumbnailPlaceHolder}
+          alt={post.title}
+          className="absolute inset-0 size-full object-cover"
+        />
       </div>
       <div className="min-w-0 flex-1 p-5">
         <div className="flex gap-2 text-xs text-gray-500">

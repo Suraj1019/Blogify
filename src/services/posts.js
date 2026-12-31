@@ -1,5 +1,7 @@
 import axiosInstance from "./interceptor";
 
+export const getPosts = (params) => axiosInstance.get("/posts", { params });
+
 export const getPostById = (postId) => axiosInstance.get(`/posts/${postId}`);
 
 export const getPostsByUserId = (userId) =>
