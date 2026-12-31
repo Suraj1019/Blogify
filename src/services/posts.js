@@ -8,3 +8,10 @@ export const getPostsByUserId = (userId) =>
   axiosInstance.get(`/posts/userId/${userId}`);
 
 export const deletePost = (postId) => axiosInstance.delete(`/posts/${postId}`);
+
+export const addComment = (data) => axiosInstance.put("/posts/comment", data);
+
+export const addReply = (data) => axiosInstance.put("/posts/reply", data);
+
+export const deleteComment = (data) =>
+  axiosInstance.put("/posts/delete/comment", data);

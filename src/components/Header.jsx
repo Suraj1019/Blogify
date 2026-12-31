@@ -7,7 +7,7 @@ function Header() {
   const { user } = useContext(UserContext);
 
   return (
-    <header className="border-b border-gray-200 bg-[#d8deec]">
+    <header className="sticky top-0 z-20 border-b border-gray-200 bg-[#d8deec]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-8">
         <Link to="/" className="text-xl font-bold text-black">
           Blogify
