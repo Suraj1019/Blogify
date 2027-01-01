@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
 import Loader from "../components/Loader";
 import PostForm from "../components/PostForm";
@@ -62,7 +62,6 @@ function EditPost() {
     }
   };
 
-  if (!user) return <Navigate to="/login" replace />;
   if (isLoading) return <Loader />;
 
   if (!post || post.authorId !== user.userId) {

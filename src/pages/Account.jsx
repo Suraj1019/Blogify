@@ -55,7 +55,6 @@ function Account() {
     localStorage.removeItem("userData");
     setUser(null);
     toast.success("Logged Out!");
-    navigate("/home");
   };
 
   return (

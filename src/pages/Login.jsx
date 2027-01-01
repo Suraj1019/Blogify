@@ -1,6 +1,6 @@
 import { useFormik } from "formik";
 import { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
 import { UserContext } from "../context/UserContext";
@@ -20,7 +20,6 @@ const validationSchema = Yup.object({
 function Login() {
   const [showLoader, setShowLoader] = useState(false);
   const { setUser } = useContext(UserContext);
-  const navigate = useNavigate();
 
   const formik = useFormik({
     initialValues,
@@ -35,7 +34,6 @@ function Login() {
         localStorage.setItem("userData", JSON.stringify(userData));
         setUser(userData);
         toast.success("Logged in successfully");
-        navigate("/");
       } catch (error) {
         toast.error(error.message);
       } finally {

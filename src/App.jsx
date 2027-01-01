@@ -1,7 +1,9 @@
 import { Route, Routes } from "react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Footer from "./components/Footer";
+import GuestRoute from "./components/GuestRoute";
 import Header from "./components/Header";
+import ProtectedRoute from "./components/ProtectedRoute";
 import { UserContext } from "./context/UserContext";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -13,10 +15,23 @@ import CreatePost from "./pages/CreatePost";
 import EditPost from "./pages/EditPost";
 import Analytics from "./pages/Analytics";
 
+const getStoredUser = () => JSON.parse(localStorage.getItem("userData"));
+
 function App() {
-  const [user, setUser] = useState(() =>
-    JSON.parse(localStorage.getItem("userData")),
-  );
+  const [user, setUser] = useState(getStoredUser);
+
+  // Re-check the login when the back button restores a cached page,
+  // or when the user logs in or out in another tab
+  useEffect(() => {
+    const syncUser = () => setUser(getStoredUser());
+
+    window.addEventListener("pageshow", syncUser);
+    window.addEventListener("storage", syncUser);
+    return () => {
+      window.removeEventListener("pageshow", syncUser);
+      window.removeEventListener("storage", syncUser);
+    };
+  }, []);
 
   return (
     <UserContext.Provider value={{ user, setUser }}>
@@ -25,13 +40,17 @@ function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/account" element={<Account />} />
             <Route path="/post/:id" element={<Post />} />
-            <Route path="/createPost" element={<CreatePost />} />
-            <Route path="/editPost/:id" element={<EditPost />} />
-            <Route path="/account/analytics" element={<Analytics />} />
+            <Route element={<GuestRoute />}>
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route path="/account" element={<Account />} />
+              <Route path="/account/analytics" element={<Analytics />} />
+              <Route path="/createPost" element={<CreatePost />} />
+              <Route path="/editPost/:id" element={<EditPost />} />
+            </Route>
           </Routes>
           <ToastContainer />
         </main>

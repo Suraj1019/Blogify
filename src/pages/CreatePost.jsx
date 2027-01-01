@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { Navigate, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import PostForm from "../components/PostForm";
 import PostPreview from "../components/PostPreview";
@@ -12,8 +12,6 @@ function CreatePost() {
   const [showPreview, setShowPreview] = useState(false);
   const [showLoader, setShowLoader] = useState(false);
   const navigate = useNavigate();
-
-  if (!user) return <Navigate to="/login" replace />;
 
   const handlePreview = (postData) => {
     setPost(postData);
